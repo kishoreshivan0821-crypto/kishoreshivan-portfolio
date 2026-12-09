@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+
+# Logs
+logs/
+*.log
+npm-debug.log*
