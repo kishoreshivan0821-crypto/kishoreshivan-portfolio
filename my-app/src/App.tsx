@@ -12,39 +12,27 @@ import { Footer } from './components/Footer';
 import './App.css';
 
 function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem('portfolio-theme') as 'light' | 'dark' | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-    }
-    const timer = window.setTimeout(() => setLoading(false), 900);
-    return () => window.clearTimeout(timer);
-  }, []);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const savedTheme = window.localStorage.getItem('portfolio-theme-obsidian');
+    return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    window.localStorage.setItem('portfolio-theme', theme);
+    window.localStorage.setItem('portfolio-theme-obsidian', theme);
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+    setTheme((current) => (current === 'light' ? 'dark' : 'light'));
   };
-
-  if (loading) {
-    return (
-      <div className="loader-shell">
-        <div className="loader" />
-      </div>
-    );
-  }
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <Navbar theme={theme} toggleTheme={toggleTheme} />
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <Skills />
