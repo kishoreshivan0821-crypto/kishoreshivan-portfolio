@@ -35,7 +35,21 @@ export const submitContact = async (payload: ContactPayload): Promise<{ message:
   });
 
   if (!response.ok) {
-    throw new Error('Unable to send message');
+    let errorMessage = 'Unable to send message';
+    try {
+      const data = (await response.json()) as {
+        message?: string;
+        errors?: Array<{ msg?: string }>;
+      };
+      if (data.errors?.length && data.errors[0]?.msg) {
+        errorMessage = data.errors[0].msg;
+      } else if (data.message) {
+        errorMessage = data.message;
+      }
+    } catch {
+      // Fall back to default error message when body is non-JSON
+    }
+    throw new Error(errorMessage);
   }
 
   return response.json();

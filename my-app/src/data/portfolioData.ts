@@ -1,10 +1,14 @@
 export interface Project {
   title: string;
+  date?: string;
   image: string;
+  imageSlot?: string;
   description: string;
   technologies: string[];
   github: string;
   demo: string;
+  status?: string;
+  releasePlan?: string;
 }
 
 export interface Certificate {
@@ -18,12 +22,14 @@ export interface EducationEntry {
   degree: string;
   institution: string;
   period: string;
+  cgpa?: string;
   details: string;
 }
 
 export interface ExperienceEntry {
   role: string;
-  company: string;
+  company?: string;
+  position?: string;
   period: string;
   details: string;
 }
@@ -40,8 +46,8 @@ export const profile = {
   summary:
     'Mechanical Engineering graduate building polished web experiences with the MERN stack and a strong focus on usability, performance, and design.',
   resumeUrl: '/Kishoreshivan-K-Resume.pdf',
-  github: 'https://github.com/',
-  linkedin: 'https://www.linkedin.com/',
+  github: 'https://github.com/kishoreshivan0821-crypto/kishoreshivan-portfolio',
+  linkedin: 'https://www.linkedin.com/in/kishoreshivan-k-38299b424?utm_source=share_via&utm_content=profile&utm_medium=member_android',
 };
 
 export const skills: SkillGroup[] = [
@@ -65,28 +71,49 @@ export const skills: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
-    title: 'Netflix Clone',
-    image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80',
-    description: 'A streaming-inspired UI with responsive sections, elegant visuals, and a polished front-end experience.',
-    technologies: ['React', 'Tailwind CSS', 'TMDB API'],
-    github: 'https://github.com/',
-    demo: 'https://example.com/',
+    title: 'Everora Website',
+    date: 'September – November 2026',
+    image: '/images/projects/everora.png.jpeg',
+    imageSlot: '/images/projects/everora.png.jpeg',
+    description:
+      'A personalized digital surprise platform for creating memorable experiences through birthday and anniversary surprises, love letters, memories, quizzes, mystery surprises and reveal experiences.',
+    technologies: ['React.js', 'Vite', 'TypeScript', 'Node.js', 'MongoDB', 'JWT', 'bcrypt'],
+    github: 'https://github.com/kishoreshivan0821-crypto/project-surprise',
+    demo: 'https://everora-memories.vercel.app/',
   },
   {
-    title: 'Portfolio Website',
-    image: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80',
-    description: 'A premium personal portfolio with animated sections, a dark/light mode toggle, and a smooth single-page layout.',
-    technologies: ['React', 'Vite', 'CSS'],
-    github: 'https://github.com/',
-    demo: 'https://example.com/',
+    title: 'Folio Bookstore',
+    date: 'November 2026',
+    image: '/images/projects/folio-bookstore.png.png',
+    imageSlot: '/images/projects/folio-bookstore.png.png',
+    description:
+      'A full-stack bookstore application that allows users to browse, search, filter and sort books, view book details, manage wishlists and shopping carts, with authentication and admin management functionality.',
+    technologies: [
+      'React.js',
+      'Vite',
+      'CSS',
+      'Node.js',
+      'Express.js',
+      'MongoDB Atlas',
+      'Mongoose',
+      'JWT',
+      'bcrypt',
+    ],
+    github: 'https://github.com/kishoreshivan0821-crypto/foliobookstore',
+    demo: 'https://foliobookstore.vercel.app/',
   },
   {
-    title: 'Future MERN Project',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80',
-    description: 'A scalable MERN application planned around authentication, dashboards, and real-time collaboration.',
-    technologies: ['MongoDB', 'Express', 'React', 'Node.js'],
-    github: 'https://github.com/',
-    demo: 'https://example.com/',
+    title: 'Symbol Clash',
+    date: 'Under development',
+    image: '/images/projects/symbol-clash.png.png',
+    imageSlot: '/images/projects/symbol-clash.png.png',
+    description:
+      'An interactive strategy puzzle game featuring square and hexagonal boards, turn-based gameplay, strategic symbol interactions, resonance effects, clash mechanics, and undo/replay functionality.',
+    technologies: ['React.js', 'TypeScript', 'Vite', 'Phaser 3', 'Node.js', 'Express.js'],
+    github: '',
+    demo: '',
+    status: 'Under Development',
+    releasePlan: 'Planned release: Before 2027',
   },
 ];
 
@@ -114,30 +141,36 @@ export const certificates: Certificate[] = [
 export const education: EducationEntry[] = [
   {
     degree: 'B.E. Mechanical Engineering',
-    institution: 'Government College of Engineering',
-    period: '2021 – 2025',
-    details: 'Graduated with a strong foundation in problem solving, project management, and analytical thinking.',
-  },
-  {
-    degree: 'Higher Secondary',
-    institution: 'State Board',
-    period: '2019 – 2021',
-    details: 'Built a strong base in mathematics, sciences, and logical reasoning.',
+    institution: 'Kings College of Engineering',
+    period: '2022 – 2026',
+    cgpa: '7.67 / 10',
+    details:
+      "Completed my Bachelor's degree in Mechanical Engineering, developing a strong foundation in analytical thinking, problem-solving and technical skills.",
   },
 ];
 
 export const experience: ExperienceEntry[] = [
   {
-    role: 'Frontend Learner',
-    company: 'Independent Projects',
-    period: '2024 – Present',
-    details: 'Designing and building client-facing interfaces, portfolio experiences, and modern React applications.',
+    role: 'Full Stack Developer Internship',
+    company: 'NoviTech',
+    position: 'Full Stack Developer Intern',
+    period: 'June 18, 2026 – September 18, 2026',
+    details:
+      'Completed Full Stack Development training and internship, gaining practical experience in building web applications using React.js, JavaScript, Node.js, Express.js and MongoDB.',
   },
   {
-    role: 'MERN Stack Learner',
-    company: 'Self-Study',
-    period: '2024 – Present',
-    details: 'Exploring full-stack architecture through REST APIs, MongoDB, Express, and deployment workflows.',
+    role: 'Independent Netflix Clone',
+    position: 'Independent Frontend Project',
+    period: 'During my Full Stack learning period – 2026',
+    details:
+      'Independently developed a responsive Netflix-inspired frontend without using AI coding tools, strengthening my HTML, CSS and JavaScript skills.',
+  },
+  {
+    role: 'Everora Application Development',
+    position: 'Application Development',
+    period: 'September – November 2026',
+    details:
+      'Designed and developed Everora, my first major application, focusing on personalized digital surprises, memories and interactive user experiences.',
   },
 ];
 

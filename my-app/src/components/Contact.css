@@ -1,0 +1,223 @@
+.mercury-contact-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.mercury-info-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px;
+}
+
+.mercury-info-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: #F5F1E8;
+  margin-bottom: 8px;
+}
+
+.mercury-info-card p {
+  color: #A8A29E;
+  line-height: 1.7;
+}
+
+.mercury-direct-links {
+  display: grid;
+  gap: 10px;
+}
+
+.mercury-direct-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #F5F1E8;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(201, 166, 107, 0.22);
+  font-size: 0.9rem;
+  font-weight: 500;
+  word-break: break-word;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mercury-direct-link:hover {
+  transform: translateY(-2px);
+  border-color: #C9A66B;
+  color: #C9A66B;
+  box-shadow: 0 10px 24px -10px rgba(201, 166, 107, 0.20);
+}
+
+/* Interactive Morph Stage */
+.mercury-morph-stage {
+  position: relative;
+  min-height: 390px;
+  border-radius: 26px;
+  background:
+    radial-gradient(62% 58% at 50% 45%, rgba(201, 166, 107, 0.09) 0%, rgba(255, 255, 255, 0.03) 56%, rgba(11, 11, 13, 0.92) 100%);
+  border: 1px solid rgba(201, 166, 107, 0.22);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mercury-orb-view {
+  width: 100%;
+  height: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.mercury-canvas-shell {
+  width: 100%;
+  height: 340px;
+}
+
+.mercury-orb-a11y-btn {
+  margin-bottom: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  background: rgba(201, 166, 107, 0.14);
+  color: #F5F1E8;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.mercury-orb-a11y-btn:hover {
+  transform: translateY(-1px);
+  border-color: #C9A66B;
+  background: #C9A66B;
+  color: #0B0B0D;
+  box-shadow: 0 10px 24px -10px rgba(201, 166, 107, 0.20);
+}
+
+.mercury-fallback-orb {
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 166, 107, 0.45);
+  background:
+    radial-gradient(circle at 32% 28%, #F5F1E8 0%, #D8C3A5 26%, #57534E 65%, #0B0B0D 100%);
+  box-shadow:
+    0 24px 48px -14px rgba(0, 0, 0, 0.85),
+    0 0 28px -8px rgba(201, 166, 107, 0.20);
+  display: grid;
+  place-items: center;
+  color: #0B0B0D;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+/* Expanded Frosted Glass Form */
+.mercury-form-panel {
+  width: 100%;
+  padding: 26px;
+  animation: mercuryFormIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mercury-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mercury-form-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: #F5F1E8;
+}
+
+.mercury-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 166, 107, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+  color: #F5F1E8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mercury-close-btn:hover {
+  border-color: #C9A66B;
+  color: #C9A66B;
+}
+
+.mercury-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@keyframes mercuryFormIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 960px) {
+  .mercury-contact-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .mercury-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mercury-morph-stage,
+  .mercury-orb-view {
+    min-height: 340px;
+    height: auto;
+  }
+
+  .mercury-canvas-shell {
+    height: 270px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mercury-form-panel {
+    animation: none;
+  }
+
+  .mercury-direct-link,
+  .mercury-orb-a11y-btn {
+    transition: none;
+  }
+
+  .mercury-direct-link:hover,
+  .mercury-orb-a11y-btn:hover {
+    transform: none;
+  }
+}
